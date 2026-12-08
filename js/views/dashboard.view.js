@@ -270,6 +270,14 @@ export function renderDashboardView() {
             </div>
           </div>
 
+          <div class="flow-profit-highlight" role="status" aria-live="polite">
+            <div>
+              <span class="flow-profit-eyebrow">Profit made in this period</span>
+              <span class="flow-profit-caption" id="flow-profit-period">Today • after fees • FIFO</span>
+            </div>
+            <span class="flow-profit-value font-mono text-success" id="flow-realized-profit">₦0.00</span>
+          </div>
+
           <!-- Side-by-Side Flow Comparison Grid -->
           <div class="flow-side-by-side-grid" id="flow-grid-container">
             

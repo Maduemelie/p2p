@@ -678,6 +678,25 @@ export function renderTradeFlowComparison() {
 
   const trades = store.getTrades ? store.getTrades() : [];
   const periodTrades = getTradesForFlowPeriod(trades, currentFlowPeriod);
+  // Calculate FIFO against the full ledger, then sum only sells inside the
+  // selected period so earlier buys still provide their correct cost basis.
+  const { enrichedTrades } = calculateFIFOInventoryAndPnL(trades, store.getOpeningInventory());
+  const periodTradeIds = new Set(periodTrades.map(trade => trade.id));
+  const periodRealizedProfit = enrichedTrades.reduce((total, trade) => (
+    trade.type === 'SELL' && periodTradeIds.has(trade.id) && Number.isFinite(Number(trade.realizedPnL))
+      ? total + Number(trade.realizedPnL)
+      : total
+  ), 0);
+  const elRealizedProfit = document.getElementById('flow-realized-profit');
+  const elProfitPeriod = document.getElementById('flow-profit-period');
+  if (elRealizedProfit) {
+    elRealizedProfit.textContent = `${periodRealizedProfit >= 0 ? '+' : ''}${formatNGN(periodRealizedProfit)}`;
+    elRealizedProfit.className = `flow-profit-value font-mono ${periodRealizedProfit >= 0 ? 'text-success' : 'text-danger'}`;
+  }
+  if (elProfitPeriod) {
+    const periodLabels = { daily: 'Today', weekly: 'Last 7 days', monthly: 'Last 30 days' };
+    elProfitPeriod.textContent = `${periodLabels[currentFlowPeriod] || 'Selected period'} • after fees • FIFO`;
+  }
 
   const elBuyUsdt = document.getElementById('flow-buy-usdt');
   const elBuyNgn = document.getElementById('flow-buy-ngn');
