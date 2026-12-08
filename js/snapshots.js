@@ -677,19 +677,26 @@ export function renderNetWorthTrendChart(currencyFilter = currentNetWorthChartCu
 
   const ctx = canvas.getContext ? canvas.getContext('2d') : null;
 
+  const isLight = typeof document !== 'undefined' && document.documentElement?.getAttribute('data-theme') === 'light';
+  const ngnColor = isLight ? '#047857' : '#34D399';
+  const usdtColor = isLight ? '#0F766E' : '#2DD4BF';
+  const pointBorder = isLight ? '#FFFFFF' : '#11141A';
+  const gridColor = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.06)';
+  const tickColor = isLight ? '#4B5563' : '#94A3B8';
+
   // Safe linear gradients with fallback for headless/mock environments
-  let ngnGradient = 'rgba(16, 185, 129, 0.2)';
-  let usdtGradient = 'rgba(6, 182, 212, 0.2)';
+  let ngnGradient = isLight ? 'rgba(4, 120, 87, 0.14)' : 'rgba(52, 211, 153, 0.2)';
+  let usdtGradient = isLight ? 'rgba(15, 118, 110, 0.14)' : 'rgba(45, 212, 191, 0.2)';
   try {
     if (ctx && typeof ctx.createLinearGradient === 'function') {
       const grad1 = ctx.createLinearGradient(0, 0, 0, canvas.height || 260);
-      grad1.addColorStop(0, 'rgba(16, 185, 129, 0.35)');
-      grad1.addColorStop(1, 'rgba(16, 185, 129, 0.00)');
+      grad1.addColorStop(0, isLight ? 'rgba(4, 120, 87, 0.24)' : 'rgba(52, 211, 153, 0.30)');
+      grad1.addColorStop(1, 'rgba(0, 0, 0, 0.00)');
       ngnGradient = grad1;
 
       const grad2 = ctx.createLinearGradient(0, 0, 0, canvas.height || 260);
-      grad2.addColorStop(0, 'rgba(6, 182, 212, 0.35)');
-      grad2.addColorStop(1, 'rgba(6, 182, 212, 0.00)');
+      grad2.addColorStop(0, isLight ? 'rgba(15, 118, 110, 0.24)' : 'rgba(45, 212, 191, 0.30)');
+      grad2.addColorStop(1, 'rgba(0, 0, 0, 0.00)');
       usdtGradient = grad2;
     }
   } catch (e) {
@@ -703,14 +710,14 @@ export function renderNetWorthTrendChart(currencyFilter = currentNetWorthChartCu
   const ngnDataset = {
     label: 'Net Worth (₦ NGN)',
     data: snapshots.map(s => Number(s.netWorthNgn) || 0),
-    borderColor: '#10b981',
+    borderColor: ngnColor,
     backgroundColor: ngnGradient,
     borderWidth: 2.5,
     fill: true,
     tension: 0.35,
     yAxisID: currentNetWorthChartCurrency === 'both' ? 'y-ngn' : 'y',
-    pointBackgroundColor: '#10b981',
-    pointBorderColor: '#0E1626',
+    pointBackgroundColor: ngnColor,
+    pointBorderColor: pointBorder,
     pointBorderWidth: 2,
     pointRadius: pointRadius,
     pointHoverRadius: pointHoverRadius
@@ -719,14 +726,14 @@ export function renderNetWorthTrendChart(currencyFilter = currentNetWorthChartCu
   const usdtDataset = {
     label: 'Net Worth ($ USDT)',
     data: snapshots.map(s => Number(s.netWorthUsdt) || 0),
-    borderColor: '#06b6d4',
+    borderColor: usdtColor,
     backgroundColor: usdtGradient,
     borderWidth: 2.5,
     fill: true,
     tension: 0.35,
     yAxisID: currentNetWorthChartCurrency === 'both' ? 'y-usdt' : 'y',
-    pointBackgroundColor: '#06b6d4',
-    pointBorderColor: '#0E1626',
+    pointBackgroundColor: usdtColor,
+    pointBorderColor: pointBorder,
     pointBorderWidth: 2,
     pointRadius: pointRadius,
     pointHoverRadius: pointHoverRadius
@@ -739,15 +746,15 @@ export function renderNetWorthTrendChart(currencyFilter = currentNetWorthChartCu
     datasets = [ngnDataset];
     scales = {
       x: {
-        grid: { color: 'rgba(255, 255, 255, 0.05)' },
-        ticks: { color: '#64748B', font: { size: 11 } }
+        grid: { color: gridColor },
+        ticks: { color: tickColor, font: { size: 11 } }
       },
       y: {
         type: 'linear',
         position: 'left',
-        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+        grid: { color: gridColor },
         ticks: {
-          color: '#10b981',
+          color: ngnColor,
           font: { size: 11 },
           callback: (val) => formatNGN(val, 0)
         }
@@ -757,15 +764,15 @@ export function renderNetWorthTrendChart(currencyFilter = currentNetWorthChartCu
     datasets = [usdtDataset];
     scales = {
       x: {
-        grid: { color: 'rgba(255, 255, 255, 0.05)' },
-        ticks: { color: '#64748B', font: { size: 11 } }
+        grid: { color: gridColor },
+        ticks: { color: tickColor, font: { size: 11 } }
       },
       y: {
         type: 'linear',
         position: 'left',
-        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+        grid: { color: gridColor },
         ticks: {
-          color: '#06b6d4',
+          color: usdtColor,
           font: { size: 11 },
           callback: (val) => formatUSDT(val, 0)
         }
@@ -776,22 +783,22 @@ export function renderNetWorthTrendChart(currencyFilter = currentNetWorthChartCu
     datasets = [ngnDataset, usdtDataset];
     scales = {
       x: {
-        grid: { color: 'rgba(255, 255, 255, 0.05)' },
-        ticks: { color: '#64748B', font: { size: 11 } }
+        grid: { color: gridColor },
+        ticks: { color: tickColor, font: { size: 11 } }
       },
       'y-ngn': {
         type: 'linear',
         position: 'left',
-        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+        grid: { color: gridColor },
         ticks: {
-          color: '#10b981',
+          color: ngnColor,
           font: { size: 11 },
           callback: (val) => formatNGN(val, 0)
         },
         title: {
           display: true,
           text: 'Naira (NGN)',
-          color: '#10b981',
+          color: ngnColor,
           font: { size: 11, weight: '600' }
         }
       },
@@ -800,14 +807,14 @@ export function renderNetWorthTrendChart(currencyFilter = currentNetWorthChartCu
         position: 'right',
         grid: { drawOnChartArea: false }, // Prevent overlapping grid lines on canvas
         ticks: {
-          color: '#06b6d4',
+          color: usdtColor,
           font: { size: 11 },
           callback: (val) => formatUSDT(val, 0)
         },
         title: {
           display: true,
           text: 'USDT Equiv',
-          color: '#06b6d4',
+          color: usdtColor,
           font: { size: 11, weight: '600' }
         }
       }
@@ -834,7 +841,7 @@ export function renderNetWorthTrendChart(currencyFilter = currentNetWorthChartCu
             display: currentNetWorthChartCurrency === 'both',
             position: 'top',
             labels: {
-              color: '#94A3B8',
+              color: tickColor,
               font: { size: 12, family: 'Plus Jakarta Sans, sans-serif' },
               boxWidth: 12,
               usePointStyle: true,
@@ -842,10 +849,10 @@ export function renderNetWorthTrendChart(currencyFilter = currentNetWorthChartCu
             }
           },
           tooltip: {
-            backgroundColor: 'rgba(14, 22, 38, 0.95)',
-            titleColor: '#F8FAFC',
-            bodyColor: '#94A3B8',
-            borderColor: 'rgba(255, 255, 255, 0.15)',
+            backgroundColor: isLight ? 'rgba(255, 255, 255, 0.96)' : 'rgba(17, 20, 26, 0.96)',
+            titleColor: isLight ? '#0F172A' : '#F4F6F8',
+            bodyColor: isLight ? '#334155' : '#CBD5E1',
+            borderColor: isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255, 255, 255, 0.15)',
             borderWidth: 1,
             padding: 12,
             boxPadding: 4,

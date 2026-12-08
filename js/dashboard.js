@@ -97,6 +97,12 @@ export function initDashboard() {
       renderSnapshotHistoryTable();
     }
   });
+
+  // Re-render charts cleanly when theme toggles between dark and light mode
+  window.addEventListener('theme:changed', () => {
+    updateDashboardChart();
+    renderNetWorthTrendChart();
+  });
 }
 
 let lastAdSyncId = 0;
@@ -992,12 +998,20 @@ export function updateDashboardChart() {
     chartInstance.destroy();
   }
 
+  const isLight = typeof document !== 'undefined' && document.documentElement?.getAttribute('data-theme') === 'light';
   const isNetPositive = runningPnL >= 0;
-  const strokeColor = isNetPositive ? '#10B981' : '#F43F5E';
+  const strokeColor = isNetPositive
+    ? (isLight ? '#047857' : '#34D399')
+    : (isLight ? '#BE123C' : '#FB7185');
+  const gridColor = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.06)';
+  const tickColor = isLight ? '#4B5563' : '#94A3B8';
+  const pointBorder = isLight ? '#FFFFFF' : '#11141A';
 
   // Gradient fill
   const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-  gradient.addColorStop(0, isNetPositive ? 'rgba(16, 185, 129, 0.35)' : 'rgba(244, 63, 94, 0.35)');
+  gradient.addColorStop(0, isNetPositive
+    ? (isLight ? 'rgba(4, 120, 87, 0.22)' : 'rgba(52, 211, 153, 0.30)')
+    : (isLight ? 'rgba(190, 18, 60, 0.20)' : 'rgba(251, 113, 133, 0.30)'));
   gradient.addColorStop(1, 'rgba(0, 0, 0, 0.0)');
 
   chartInstance = new Chart(ctx, {
@@ -1013,7 +1027,7 @@ export function updateDashboardChart() {
         fill: true,
         tension: 0.35,
         pointBackgroundColor: strokeColor,
-        pointBorderColor: '#0E1626',
+        pointBorderColor: pointBorder,
         pointBorderWidth: 2,
         pointRadius: 4,
         pointHoverRadius: 6
@@ -1029,10 +1043,10 @@ export function updateDashboardChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: 'rgba(14, 22, 38, 0.95)',
-          titleColor: '#F8FAFC',
-          bodyColor: '#94A3B8',
-          borderColor: 'rgba(255, 255, 255, 0.15)',
+          backgroundColor: isLight ? 'rgba(255, 255, 255, 0.96)' : 'rgba(17, 20, 26, 0.96)',
+          titleColor: isLight ? '#0F172A' : '#F4F6F8',
+          bodyColor: isLight ? '#334155' : '#CBD5E1',
+          borderColor: isLight ? 'rgba(15, 23, 42, 0.14)' : 'rgba(255, 255, 255, 0.15)',
           borderWidth: 1,
           padding: 10,
           displayColors: false,
@@ -1043,13 +1057,13 @@ export function updateDashboardChart() {
       },
       scales: {
         x: {
-          grid: { color: 'rgba(255, 255, 255, 0.05)' },
-          ticks: { color: '#64748B', font: { size: 11 } }
+          grid: { color: gridColor },
+          ticks: { color: tickColor, font: { size: 11 } }
         },
         y: {
-          grid: { color: 'rgba(255, 255, 255, 0.05)' },
+          grid: { color: gridColor },
           ticks: {
-            color: '#64748B',
+            color: tickColor,
             font: { size: 11 },
             callback: (val) => formatNGN(val, 0)
           }

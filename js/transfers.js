@@ -261,13 +261,13 @@ export function renderTransfersList() {
   container.innerHTML = transfers.slice(0, 5).map(tr => {
     const isNgn = tr.asset === 'NGN';
     const formattedAmount = isNgn ? formatNGN(tr.amount) : formatUSDT(tr.amount);
-    const iconColor = isNgn ? 'rgba(16, 185, 129, 0.15)' : 'rgba(139, 92, 246, 0.15)';
-    const textColor = isNgn ? 'var(--success)' : 'var(--purple)';
+    const iconColor = isNgn ? 'var(--success-subtle)' : 'var(--info-subtle)';
+    const textColor = isNgn ? 'var(--success-text)' : 'var(--info-text)';
     const badgeClass = isNgn ? 'text-success' : 'text-accent';
     const feeText = tr.fee > 0 ? ` • Fee: ${isNgn ? formatNGN(tr.fee) : formatUSDT(tr.fee)}` : '';
 
     return `
-      <div class="card mb-2 p-3 d-flex align-items-center justify-content-between" style="background: rgba(10, 16, 28, 0.6);">
+      <div class="card mb-2 p-3 d-flex align-items-center justify-content-between" style="background: var(--bg-surface); border: 1px solid var(--border-default);">
         <div class="d-flex align-items-center gap-3">
           <div class="metric-icon-box" style="background: ${iconColor}; color: ${textColor};">
             <i data-lucide="${isNgn ? 'landmark' : 'repeat'}"></i>

@@ -642,7 +642,7 @@ export function renderLiveAdBanners() {
 
       buyContainer.innerHTML = `
 
-        <div class="p-2 rounded mb-2" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25);">
+        <div class="p-2 rounded mb-2" style="background: var(--success-subtle); border: 1px solid var(--success-glow);">
 
           <div class="d-flex justify-content-between align-items-center mb-1">
 
@@ -654,7 +654,7 @@ export function renderLiveAdBanners() {
 
           <div class="d-flex justify-content-between font-mono small">
 
-            <span>Live Rate: <strong class="text-white">₦${price.toLocaleString('en-NG', { minimumFractionDigits: 2 })}</strong></span>
+            <span>Live Rate: <strong class="text-primary-color">₦${price.toLocaleString('en-NG', { minimumFractionDigits: 2 })}</strong></span>
 
             <span>Limits: <span class="text-secondary">₦${Math.round(minLmt).toLocaleString('en-NG')} - ₦${Math.round(maxLmt).toLocaleString('en-NG')}</span></span>
 
@@ -676,7 +676,7 @@ export function renderLiveAdBanners() {
 
       buyContainer.innerHTML = `
 
-        <div class="p-2 rounded mb-2 text-center" style="background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.12);">
+        <div class="p-2 rounded mb-2 text-center" style="background: var(--bg-hover); border: 1px dashed var(--border-elevated);">
 
           <div class="text-muted small"><i data-lucide="circle-slash"></i> No active Buy ad running on Bybit</div>
 
@@ -724,7 +724,7 @@ export function renderLiveAdBanners() {
 
       sellContainer.innerHTML = `
 
-        <div class="p-2 rounded mb-2" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25);">
+        <div class="p-2 rounded mb-2" style="background: var(--success-subtle); border: 1px solid var(--success-glow);">
 
           <div class="d-flex justify-content-between align-items-center mb-1">
 
@@ -736,7 +736,7 @@ export function renderLiveAdBanners() {
 
           <div class="d-flex justify-content-between font-mono small">
 
-            <span>Live Rate: <strong class="text-white">₦${price.toLocaleString('en-NG', { minimumFractionDigits: 2 })}</strong></span>
+            <span>Live Rate: <strong class="text-primary-color">₦${price.toLocaleString('en-NG', { minimumFractionDigits: 2 })}</strong></span>
 
             <span>Limits: <span class="text-secondary">₦${Math.round(minLmt).toLocaleString('en-NG')} - ₦${Math.round(maxLmt).toLocaleString('en-NG')}</span></span>
 
@@ -758,7 +758,7 @@ export function renderLiveAdBanners() {
 
       sellContainer.innerHTML = `
 
-        <div class="p-2 rounded mb-2 text-center" style="background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.12);">
+        <div class="p-2 rounded mb-2 text-center" style="background: var(--bg-hover); border: 1px dashed var(--border-elevated);">
 
           <div class="text-muted small"><i data-lucide="circle-slash"></i> No active Sell ad running on Bybit</div>
 
@@ -1394,7 +1394,7 @@ export function calculateMargins() {
           <div class="buyback-tier-header">
             <div class="d-flex align-items-center gap-2">
               <span class="badge ${tierBadgeClass} tiny">${escapeHtml(b.name.split(':')[0])}</span>
-              <span class="fw-bold text-white small">${escapeHtml(b.name.split(':')[1] || b.name)}</span>
+              <span class="fw-bold text-primary-color small">${escapeHtml(b.name.split(':')[1] || b.name)}</span>
             </div>
             <div class="font-mono fw-bold text-success buyback-tier-rate">
               ₦${b.targetPrice.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -1428,7 +1428,7 @@ export function calculateMargins() {
       return `
         <tr>
           <td>
-            <div class="fw-bold text-white text-nowrap">${escapeHtml(b.name)}</div>
+            <div class="fw-bold text-primary-color text-nowrap">${escapeHtml(b.name)}</div>
             <div class="text-muted tiny">${escapeHtml(b.description)}</div>
           </td>
           <td class="font-mono fw-bold text-info text-nowrap">
@@ -1890,8 +1890,8 @@ export function openAdUpdateModal(side = 'buy') {
     }
     if (elDetectedCard) {
       elDetectedCard.style.display = 'block';
-      elDetectedCard.style.borderColor = 'rgba(16, 185, 129, 0.35)';
-      elDetectedCard.style.background = 'rgba(16, 185, 129, 0.08)';
+      elDetectedCard.style.borderColor = 'var(--success-glow)';
+      elDetectedCard.style.background = 'var(--success-subtle)';
     }
   } else {
     // No live ad running on this side
@@ -1914,8 +1914,8 @@ export function openAdUpdateModal(side = 'buy') {
     }
     if (elDetectedCard) {
       elDetectedCard.style.display = 'block';
-      elDetectedCard.style.borderColor = 'rgba(255, 255, 255, 0.12)';
-      elDetectedCard.style.background = 'rgba(15, 23, 42, 0.6)';
+      elDetectedCard.style.borderColor = 'var(--border-default)';
+      elDetectedCard.style.background = 'var(--bg-surface-elevated)';
     }
   }
 

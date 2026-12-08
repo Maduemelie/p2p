@@ -85,16 +85,16 @@ export function renderBankAccountsSettingsList() {
   container.innerHTML = banks.map(bank => {
     const record = balanceMap.get(bank.id) || { currentBalance: 0, initialBalance: 0 };
     return `
-    <div class="card mb-2 d-flex align-items-center justify-content-between p-3" style="background: rgba(10, 16, 28, 0.6);">
+    <div class="card mb-2 d-flex align-items-center justify-content-between p-3" style="background: var(--bg-surface); border: 1px solid var(--border-default);">
       <div class="d-flex align-items-center gap-3">
-        <div class="metric-icon-box" style="background: rgba(59, 130, 246, 0.12); color: var(--primary-light);">
+        <div class="metric-icon-box primary-tint">
           <i data-lucide="landmark"></i>
         </div>
         <div>
           <div class="fw-bold d-flex align-items-center gap-2">
             <span>${escapeHtml(bank.name)}</span>
             <span class="font-mono text-muted small">•••• ${escapeHtml(bank.last4)}</span>
-            <span class="brand-tag font-mono small" style="background: rgba(16, 185, 129, 0.15); color: var(--profit); border-color: transparent;">
+            <span class="brand-tag font-mono small" style="background: var(--success-subtle); color: var(--success-text); border-color: transparent;">
               ${formatNGN(record.currentBalance)}
             </span>
           </div>

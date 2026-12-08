@@ -84,13 +84,13 @@ export function renderSettingsView() {
           <p class="text-muted small mb-3">Configure your Bybit API Key and Secret to securely synchronize Bybit balances and order history.</p>
 
           <!-- Multi-Tenant Bybit API Credentials (Client-side stored in browser localStorage) -->
-          <div class="form-grid mb-4 bybit-credentials-card" style="background: rgba(10, 16, 28, 0.4); padding: 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06);">
+          <div class="form-grid mb-4 bybit-credentials-card" style="background: var(--bg-surface); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-default);">
             <div class="col-12 mb-2">
               <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <h4 class="card-title text-sm mb-1" style="font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem;">
                   <i data-lucide="shield-check" class="text-accent"></i> Bybit API Credentials (Multi-Tenant)
                 </h4>
-                <span class="badge" style="background: rgba(99, 102, 241, 0.15); color: var(--accent-light, #818cf8); font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px;">Client-Side Only</span>
+                <span class="badge badge-info" style="font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px;">Client-Side Only</span>
               </div>
               <p class="text-muted small mb-0">
                 Credentials are stored exclusively in your browser's local storage and relayed statelessly in encrypted headers (<code class="font-mono">x-bybit-api-key</code>, <code class="font-mono">x-bybit-api-secret</code>). No credentials are ever saved or logged on the server.
@@ -131,7 +131,7 @@ export function renderSettingsView() {
           </div>
 
           <!-- Proxy Settings Form -->
-          <div class="form-grid mb-4 proxy-settings-card" style="background: rgba(10, 16, 28, 0.4); padding: 1rem; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.06);">
+          <div class="form-grid mb-4 proxy-settings-card" style="background: var(--bg-surface); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-default);">
             <div class="form-group col-12 mb-2">
               <label for="input-proxy-url" class="form-label small">
                 <i data-lucide="server"></i> Proxy URL (Optional)

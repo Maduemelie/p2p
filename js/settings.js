@@ -534,12 +534,12 @@ export function initSettings() {
           const counterparty = order.targetNickName || (isBuy ? order.sellerRealName : order.buyerRealName) || (isBuy ? 'Seller' : 'Buyer');
           const orderDateStr = order.createDate ? new Date(Number(order.createDate)).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
           const badgeStyle = isBuy
-            ? 'background: rgba(59, 130, 246, 0.15); color: var(--primary-light);'
-            : 'background: rgba(16, 185, 129, 0.15); color: var(--profit);';
+            ? 'background: var(--primary-subtle); color: var(--primary-text);'
+            : 'background: var(--success-subtle); color: var(--success-text);';
           const labelText = isBuy ? 'Paid From Bank Account:' : 'Received Into Bank Account:';
 
           return `
-            <div class="card p-3" style="background: rgba(10, 16, 28, 0.6); border: 1px solid rgba(255, 255, 255, 0.08);">
+            <div class="card p-3" style="background: var(--bg-surface); border: 1px solid var(--border-default);">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <div>
                   <span class="brand-tag" style="${badgeStyle}">${direction} USDT</span>

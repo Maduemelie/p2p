@@ -21,7 +21,7 @@ export function renderAdEditStatusBanner(options = {}) {
             <i data-lucide="shield-alert"></i>
           </div>
           <div>
-            <div class="fw-semibold text-white">Bybit P2P Advertisement Management</div>
+            <div class="fw-semibold text-primary-color">Bybit P2P Advertisement Management</div>
             <div class="text-secondary small" id="bybit-ad-edit-status-message">
               ${guidance}
             </div>
@@ -49,7 +49,7 @@ export function renderAdEditStatusBanner(options = {}) {
 export function renderAdUpdateModal() {
   return `
     <div id="modal-update-ad-backdrop" class="modal-backdrop hidden" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); z-index: 1050; display: none; align-items: center; justify-content: center; padding: 1rem;">
-      <div class="modal-card card" id="card-bybit-ad-modification" style="max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; background: var(--bg-card, #0f172a); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);">
+      <div class="modal-card card" id="card-bybit-ad-modification" style="max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-elevated); border-radius: 12px; box-shadow: var(--shadow-xl);">
         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary-subtle">
           <div class="d-flex align-items-center gap-2">
             <div class="action-icon-box bg-purple-glow">
@@ -68,14 +68,14 @@ export function renderAdUpdateModal() {
         <div id="modal-ad-edit-alert" class="alert alert-warning mb-3 hidden" style="display: none;"></div>
 
         <form id="form-update-ad">
-          <div id="modal-live-ad-detected-card" class="p-2 mb-3 rounded" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25);">
+          <div id="modal-live-ad-detected-card" class="p-2 mb-3 rounded" style="background: var(--success-subtle); border: 1px solid var(--success-glow);">
             <div class="d-flex justify-content-between align-items-center mb-1">
               <span class="badge badge-success tiny font-mono" id="modal-live-ad-status-badge"><i data-lucide="radio"></i> LIVE BYBIT AD LINKED</span>
               <span class="text-muted tiny font-mono" id="modal-live-ad-id-display">ID: #—</span>
             </div>
             <div class="d-flex justify-content-between text-muted tiny font-mono mb-1">
               <span>CURRENT LIVE AD RATE:</span>
-              <span class="text-white fw-bold font-mono" id="modal-current-ad-rate">—</span>
+              <span class="text-primary-color fw-bold font-mono" id="modal-current-ad-rate">—</span>
             </div>
             <div class="d-flex justify-content-between text-muted tiny font-mono mb-1">
               <span>TARGET SWEET SPOT RATE:</span>
@@ -377,9 +377,9 @@ export function renderPricingView() {
 
         <div class="form-grid">
           <!-- Buy Side Fill Speed Card -->
-          <div class="col-12 col-md-6 p-3 rounded pricing-fill-speed-card" style="background: rgba(10, 16, 28, 0.5); border: 1px solid rgba(255, 255, 255, 0.06);">
+          <div class="col-12 col-md-6 p-3 rounded pricing-fill-speed-card" style="background: var(--bg-surface); border: 1px solid var(--border-default);">
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="small font-mono fw-bold text-white d-flex align-items-center gap-1">
+              <span class="small font-mono fw-bold text-primary-color d-flex align-items-center gap-1">
                 <i data-lucide="arrow-down-left" class="text-info"></i> Buy Ad Fill Speed
               </span>
               <span class="badge badge-success font-mono" id="fill-speed-buy-label">Very Fast</span>
@@ -388,7 +388,7 @@ export function renderPricingView() {
               <div class="font-mono fw-bold text-success" id="fill-speed-buy-minutes" style="font-size: 1.4rem;"><span id="fill-speed-buy-est-time">&lt; 5 mins</span></div>
               <div class="text-muted tiny font-mono" id="fill-speed-buy-score-text">Score: 100/100</div>
             </div>
-            <div id="fill-speed-buy-progress" class="progress mb-2" style="height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; overflow: hidden;">
+            <div id="fill-speed-buy-progress" class="progress mb-2" style="height: 6px; background: var(--bg-surface-elevated); border-radius: 3px; overflow: hidden;">
               <div id="fill-speed-buy-progress-bar" class="progress-bar bg-success" style="width: 100%; transition: width 0.3s ease;"></div>
             </div>
             <p class="text-secondary tiny mb-2" id="fill-speed-buy-description">Top queue priority with minimal volume ahead.</p>
@@ -399,9 +399,9 @@ export function renderPricingView() {
           </div>
 
           <!-- Sell Side Fill Speed Card -->
-          <div class="col-12 col-md-6 p-3 rounded pricing-fill-speed-card" style="background: rgba(10, 16, 28, 0.5); border: 1px solid rgba(255, 255, 255, 0.06);">
+          <div class="col-12 col-md-6 p-3 rounded pricing-fill-speed-card" style="background: var(--bg-surface); border: 1px solid var(--border-default);">
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="small font-mono fw-bold text-white d-flex align-items-center gap-1">
+              <span class="small font-mono fw-bold text-primary-color d-flex align-items-center gap-1">
                 <i data-lucide="arrow-up-right" class="text-success"></i> Sell Ad Fill Speed
               </span>
               <span class="badge badge-success font-mono" id="fill-speed-sell-label">Very Fast</span>
@@ -410,7 +410,7 @@ export function renderPricingView() {
               <div class="font-mono fw-bold text-success" id="fill-speed-sell-minutes" style="font-size: 1.4rem;"><span id="fill-speed-sell-est-time">&lt; 5 mins</span></div>
               <div class="text-muted tiny font-mono" id="fill-speed-sell-score-text">Score: 100/100</div>
             </div>
-            <div id="fill-speed-sell-progress" class="progress mb-2" style="height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 3px; overflow: hidden;">
+            <div id="fill-speed-sell-progress" class="progress mb-2" style="height: 6px; background: var(--bg-surface-elevated); border-radius: 3px; overflow: hidden;">
               <div id="fill-speed-sell-progress-bar" class="progress-bar bg-success" style="width: 100%; transition: width 0.3s ease;"></div>
             </div>
             <p class="text-secondary tiny mb-2" id="fill-speed-sell-description">Top queue priority with minimal volume ahead.</p>
@@ -439,13 +439,13 @@ export function renderPricingView() {
         <!-- Dual-Book Smart Buy Advisor: Taker vs Maker -->
         <div id="dual-buy-advisor-container" class="mb-4">
           <!-- Cost Basis & Exit Anchor Row -->
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 mb-3" style="background: rgba(15, 23, 42, 0.7); border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.25);">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 mb-3" style="background: var(--bg-surface-elevated); border-radius: 8px; border: 1px solid var(--primary-glow);">
             <div class="d-flex flex-wrap align-items-center gap-3">
               <div>
                 <span class="text-secondary tiny text-uppercase font-mono fw-bold">Current FIFO Basis</span>
-                <div class="h5 mb-0 font-mono fw-bold text-primary" id="advisor-fifo-cost-basis">₦0.00</div>
+                <div class="h5 mb-0 font-mono fw-bold text-accent" id="advisor-fifo-cost-basis">₦0.00</div>
               </div>
-              <div class="d-none d-sm-block" style="border-left: 1px solid rgba(255,255,255,0.1); height: 32px;"></div>
+              <div class="d-none d-sm-block" style="border-left: 1px solid var(--border-elevated); height: 32px;"></div>
               <div>
                 <span class="text-secondary tiny text-uppercase font-mono fw-bold">Live Sell Exit Anchor</span>
                 <div class="h5 mb-0 font-mono fw-bold text-success" id="advisor-live-sell-anchor">₦0.00</div>
@@ -461,7 +461,7 @@ export function renderPricingView() {
           <div class="row g-3">
             <!-- Channel A: Taker Buy (from Sell Order Book / Market Asks) -->
             <div class="col-12 col-md-6">
-              <div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: rgba(13, 20, 36, 0.85); border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.35);">
+              <div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--bg-surface); border-radius: 8px; border: 1px solid var(--success-glow);">
                 <div>
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge badge-success tiny font-mono fw-bold">
@@ -485,7 +485,7 @@ export function renderPricingView() {
                     <span id="taker-buy-available-qty" class="text-secondary">— USDT</span>
                   </div>
 
-                  <div class="p-2 mb-3" style="background: rgba(16, 185, 129, 0.08); border-radius: 6px;">
+                  <div class="p-2 mb-3" style="background: var(--success-subtle); border-radius: 6px;">
                     <div class="d-flex justify-content-between tiny font-mono">
                       <span class="text-muted">FIFO Cost Impact:</span>
                       <span id="taker-buy-fifo-impact" class="text-success fw-bold">—</span>
@@ -505,7 +505,7 @@ export function renderPricingView() {
 
             <!-- Channel B: Maker Buy (from Buy Order Book / Market Bids) -->
             <div class="col-12 col-md-6">
-              <div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: rgba(13, 20, 36, 0.85); border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.35);">
+              <div class="p-3 h-100 d-flex flex-column justify-content-between" style="background: var(--bg-surface); border-radius: 8px; border: 1px solid var(--primary-glow);">
                 <div>
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge badge-primary tiny font-mono fw-bold">
@@ -529,7 +529,7 @@ export function renderPricingView() {
                     <span id="maker-buy-safe-ceiling" class="text-secondary">—</span>
                   </div>
 
-                  <div class="p-2 mb-3" style="background: rgba(59, 130, 246, 0.08); border-radius: 6px;">
+                  <div class="p-2 mb-3" style="background: var(--primary-subtle); border-radius: 6px;">
                     <div class="d-flex justify-content-between tiny font-mono">
                       <span class="text-muted">FIFO Cost Impact:</span>
                       <span id="maker-buy-fifo-impact" class="text-success fw-bold">—</span>
@@ -550,7 +550,7 @@ export function renderPricingView() {
         </div>
 
         <!-- Target Reached Celebratory Banner -->
-        <div id="buyback-target-banner" class="mb-3 p-3 text-center" style="display: none; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 8px;">
+        <div id="buyback-target-banner" class="mb-3 p-3 text-center" style="display: none; background: var(--success-subtle); border: 1px solid var(--success-glow); border-radius: 8px;">
           <div class="d-flex align-items-center justify-content-center gap-2 text-success fw-bold">
             <i data-lucide="check-circle-2"></i>
             <span id="buyback-target-banner-text" style="font-size: 1.05rem;">🎯 Buyback Goal Completed!</span>
@@ -559,14 +559,14 @@ export function renderPricingView() {
         </div>
 
         <!-- Live Trade Execution Progress Bar -->
-        <div class="mb-3 p-3" style="background: rgba(15, 23, 42, 0.7); border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.2);">
+        <div class="mb-3 p-3" style="background: var(--bg-surface-elevated); border-radius: 8px; border: 1px solid var(--primary-glow);">
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
             <span class="small font-mono fw-bold text-secondary">
               <i data-lucide="activity"></i> CURRENT BUYBACK SESSION PROGRESS
             </span>
             <span class="badge badge-primary tiny font-mono" id="buyback-progress-text">0.0% Complete</span>
           </div>
-          <div class="progress mb-1" style="height: 10px; background: rgba(255, 255, 255, 0.1); border-radius: 5px; overflow: hidden;">
+          <div class="progress mb-1" style="height: 10px; background: var(--bg-active); border-radius: 5px; overflow: hidden;">
             <div id="buyback-progress-bar" class="progress-bar bg-primary" role="progressbar" style="width: 0%; height: 100%; transition: width 0.3s ease;"></div>
           </div>
           <div class="d-flex justify-content-between text-muted tiny font-mono mt-1">
@@ -576,7 +576,7 @@ export function renderPricingView() {
         </div>
 
         <!-- Buyback Summary & Brackets Results -->
-        <div class="p-3" style="background: rgba(10, 16, 28, 0.6); border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.08);">
+        <div class="p-3" style="background: var(--bg-surface); border-radius: 8px; border: 1px solid var(--border-default);">
           <div class="buyback-metric-grid mb-3">
             <div class="buyback-metric-card">
               <span class="buyback-metric-title">Bought So Far</span>

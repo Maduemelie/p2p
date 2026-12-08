@@ -74,10 +74,14 @@ function mountAppViews() {
  */
 function initTheme() {
   const savedTheme = localStorage.getItem('bybit_p2p_theme') || 'dark';
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+
   if (savedTheme === 'light') {
     document.documentElement.setAttribute('data-theme', 'light');
+    if (metaTheme) metaTheme.setAttribute('content', '#F4F6F8');
   } else {
     document.documentElement.removeAttribute('data-theme');
+    if (metaTheme) metaTheme.setAttribute('content', '#090B0E');
   }
 
   // Bind both toggle buttons (header + sidebar)
@@ -86,6 +90,7 @@ function initTheme() {
     if (!toggle) return;
 
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const nextTheme = isLight ? 'dark' : 'light';
     if (isLight) {
       document.documentElement.removeAttribute('data-theme');
       localStorage.setItem('bybit_p2p_theme', 'dark');
@@ -95,10 +100,11 @@ function initTheme() {
     }
 
     // Update theme-color meta for PWA
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isLight ? '#0A0F1A' : '#F8FAFC');
+      metaTheme.setAttribute('content', nextTheme === 'dark' ? '#090B0E' : '#F4F6F8');
     }
+
+    window.dispatchEvent(new CustomEvent('theme:changed', { detail: { theme: nextTheme } }));
 
     if (window.lucide) window.lucide.createIcons();
   });
