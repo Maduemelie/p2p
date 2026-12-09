@@ -2986,8 +2986,118 @@ img { max-width: 100%; display: block; }
   padding: 6px 10px;
 }
 
+.pricing-fill-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .pricing-fill-speed-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: color 0.2s ease;
+}
+
+.pricing-buyback-details {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+}
+
+.pricing-buyback-summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.pricing-buyback-summary::-webkit-details-marker {
+  display: none;
+}
+
+.pricing-buyback-summary::before {
+  content: '▶';
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  transition: transform 0.2s ease;
+}
+
+.pricing-buyback-details[open] .pricing-buyback-summary::before {
+  transform: rotate(90deg);
+}
+
+.pricing-buyback-summary:hover {
+  color: var(--text-primary);
+}
+
+.pricing-buyback-summary-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pricing-buyback-summary-copy strong {
+  font-size: var(--text-body);
+}
+
+.pricing-buyback-summary-copy > span {
+  color: var(--text-muted);
+  font-size: var(--text-small);
+}
+
+.pricing-buyback-content {
+  padding: 0 var(--sp-4) var(--sp-4);
+}
+
+.pricing-buyback-details[open] .pricing-buyback-summary {
+  border-bottom: 1px solid var(--border-default);
+}
+
+.pricing-buyback-session-controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0;
+  padding: var(--sp-3);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+}
+
+.pricing-buyback-session-controls .form-group {
+  width: min(100%, 360px);
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .pricing-buyback-summary {
+    align-items: flex-start;
+    padding: var(--sp-3);
+  }
+
+  .pricing-buyback-summary > .badge {
+    margin-left: auto;
+  }
+
+  .pricing-buyback-content {
+    padding: 0 var(--sp-3) var(--sp-3);
+  }
+
+  .pricing-buyback-session-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pricing-buyback-session-controls .form-group {
+    width: 100%;
+  }
 }
 
 /* ==========================================================================
