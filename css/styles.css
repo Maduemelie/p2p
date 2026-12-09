@@ -3169,6 +3169,41 @@ img { max-width: 100%; display: block; }
   min-width: 130px;
 }
 
+.flow-profit-highlight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-elevated);
+  border-left: 4px solid var(--profit);
+  border-radius: var(--radius-md);
+}
+
+.flow-profit-eyebrow,
+.flow-profit-caption {
+  display: block;
+}
+
+.flow-profit-eyebrow {
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.flow-profit-caption {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: var(--text-tiny);
+}
+
+.flow-profit-value {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
 .flow-summary-divider {
   width: 1px;
   height: 36px;
