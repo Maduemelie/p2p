@@ -190,7 +190,7 @@ export function renderPricingView() {
       <!-- Bybit Ad Edit Status Limitation Banner -->
       ${renderAdEditStatusBanner()}
 
-      <!-- Primary Input Bar: Profit Target, Limits & Cycle Volume -->
+      <!-- Core pricing inputs -->
       <div class="card mb-4" id="card-primary-pricing-input">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
           <div class="d-flex align-items-center gap-2">
@@ -198,15 +198,9 @@ export function renderPricingView() {
               <i data-lucide="target"></i>
             </div>
             <div>
-              <h3 class="card-title">Target Profit, Limits & Cycle Volume</h3>
-              <p class="card-subtitle">Set your required margin and trade limits to auto-calculate sweet spots and filter immediate competitors</p>
+              <h3 class="card-title">Core Pricing Inputs</h3>
+              <p class="card-subtitle">Set your profit target and trade limits for the live recommendations</p>
             </div>
-          </div>
-          <div class="d-flex align-items-center gap-2">
-            <button class="btn btn-sm btn-outline" id="btn-reset-buyback-session" title="Reset tracking for a new buyback goal">
-              <i data-lucide="rotate-ccw"></i>
-              <span>New Session</span>
-            </button>
           </div>
         </div>
 
@@ -219,17 +213,6 @@ export function renderPricingView() {
               <span class="input-prefix">₦</span>
               <input type="number" step="0.5" min="0.1" id="input-profit-target" class="form-input font-mono fw-bold text-success" value="7.0">
               <span class="input-suffix">/ USDT</span>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="input-buyback-total-vol" class="form-label">
-              <i data-lucide="coins"></i> Cycle Volume Goal
-            </label>
-            <div class="input-affix-wrapper">
-              <span class="input-prefix">$</span>
-              <input type="number" step="1000" min="100" id="input-buyback-total-vol" class="form-input font-mono" value="100000">
-              <span class="input-suffix">USDT</span>
             </div>
           </div>
 
@@ -294,6 +277,11 @@ export function renderPricingView() {
                 <span id="pricing-buy-imm-count">— Immediate Competitors</span>
               </div>
             </div>
+            <div class="pricing-fill-inline pricing-fill-speed-card mt-2" title="Estimate based on current queue position; actual execution time can vary">
+              <span class="text-muted tiny">Estimated fill</span>
+              <span class="badge badge-success tiny font-mono" id="fill-speed-buy-label">Very Fast</span>
+              <span class="font-mono tiny fw-bold" id="fill-speed-buy-est-time">&lt; 5 mins</span>
+            </div>
           </div>
 
           <div class="d-flex gap-2 mt-2">
@@ -345,6 +333,11 @@ export function renderPricingView() {
                 <span id="pricing-sell-imm-count">— Immediate Competitors</span>
               </div>
             </div>
+            <div class="pricing-fill-inline pricing-fill-speed-card mt-2" title="Estimate based on current queue position; actual execution time can vary">
+              <span class="text-muted tiny">Estimated fill</span>
+              <span class="badge badge-success tiny font-mono" id="fill-speed-sell-label">Very Fast</span>
+              <span class="font-mono tiny fw-bold" id="fill-speed-sell-est-time">&lt; 5 mins</span>
+            </div>
           </div>
 
           <div class="d-flex gap-2 mt-2">
@@ -360,81 +353,32 @@ export function renderPricingView() {
         </div>
       </div>
 
-      <!-- Order Fill Speed & Immediate Competitor Analysis Card -->
-      <div class="card mb-4" id="card-fill-speed-analysis">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div class="d-flex align-items-center gap-2">
-            <div class="action-icon-box bg-purple-glow">
-              <i data-lucide="gauge"></i>
+      <!-- Optional Buyback Session Advisor -->
+      <details class="pricing-buyback-details card mb-4" id="card-buyback-calculator">
+        <summary class="pricing-buyback-summary">
+          <span class="pricing-buyback-summary-copy">
+            <strong>Buyback Advisor & FIFO Averaging</strong>
+            <span>Optional tools for restocking and managing a buyback goal</span>
+          </span>
+          <span class="badge badge-primary tiny">Optional</span>
+        </summary>
+        <div class="pricing-buyback-content">
+          <div class="pricing-buyback-session-controls">
+            <div class="form-group">
+              <label for="input-buyback-total-vol" class="form-label">
+                <i data-lucide="coins"></i> Cycle Volume Goal
+              </label>
+              <div class="input-affix-wrapper">
+                <span class="input-prefix">$</span>
+                <input type="number" step="1000" min="100" id="input-buyback-total-vol" class="form-input font-mono" value="100000">
+                <span class="input-suffix">USDT</span>
+              </div>
             </div>
-            <div>
-              <h3 class="card-title">Order Fill Speed & Immediate Competitor Analysis</h3>
-              <p class="card-subtitle">Estimated execution velocity based on queue rank and order book depth within your limits</p>
-            </div>
+            <button class="btn btn-sm btn-outline" id="btn-reset-buyback-session" title="Reset tracking for a new buyback goal">
+              <i data-lucide="rotate-ccw"></i>
+              <span>New Session</span>
+            </button>
           </div>
-          <span class="badge badge-primary tiny font-mono" id="fill-speed-overall-badge">Reactive Analysis</span>
-        </div>
-
-        <div class="form-grid">
-          <!-- Buy Side Fill Speed Card -->
-          <div class="col-12 col-md-6 p-3 rounded pricing-fill-speed-card" style="background: var(--bg-surface); border: 1px solid var(--border-default);">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="small font-mono fw-bold text-primary-color d-flex align-items-center gap-1">
-                <i data-lucide="arrow-down-left" class="text-info"></i> Buy Ad Fill Speed
-              </span>
-              <span class="badge badge-success font-mono" id="fill-speed-buy-label">Very Fast</span>
-            </div>
-            <div class="d-flex align-items-baseline gap-2 mb-1">
-              <div class="font-mono fw-bold text-success" id="fill-speed-buy-minutes" style="font-size: 1.4rem;"><span id="fill-speed-buy-est-time">&lt; 5 mins</span></div>
-              <div class="text-muted tiny font-mono" id="fill-speed-buy-score-text">Score: 100/100</div>
-            </div>
-            <div id="fill-speed-buy-progress" class="progress mb-2" style="height: 6px; background: var(--bg-surface-elevated); border-radius: 3px; overflow: hidden;">
-              <div id="fill-speed-buy-progress-bar" class="progress-bar bg-success" style="width: 100%; transition: width 0.3s ease;"></div>
-            </div>
-            <p class="text-secondary tiny mb-2" id="fill-speed-buy-description">Top queue priority with minimal volume ahead.</p>
-            <div class="d-flex justify-content-between text-muted tiny font-mono pt-2 border-top border-secondary-subtle">
-              <span id="fill-speed-buy-queue-summary">Queue Rank: #1 of 1</span>
-              <span id="fill-speed-buy-volume-summary">0.0 USDT ahead</span>
-            </div>
-          </div>
-
-          <!-- Sell Side Fill Speed Card -->
-          <div class="col-12 col-md-6 p-3 rounded pricing-fill-speed-card" style="background: var(--bg-surface); border: 1px solid var(--border-default);">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="small font-mono fw-bold text-primary-color d-flex align-items-center gap-1">
-                <i data-lucide="arrow-up-right" class="text-success"></i> Sell Ad Fill Speed
-              </span>
-              <span class="badge badge-success font-mono" id="fill-speed-sell-label">Very Fast</span>
-            </div>
-            <div class="d-flex align-items-baseline gap-2 mb-1">
-              <div class="font-mono fw-bold text-success" id="fill-speed-sell-minutes" style="font-size: 1.4rem;"><span id="fill-speed-sell-est-time">&lt; 5 mins</span></div>
-              <div class="text-muted tiny font-mono" id="fill-speed-sell-score-text">Score: 100/100</div>
-            </div>
-            <div id="fill-speed-sell-progress" class="progress mb-2" style="height: 6px; background: var(--bg-surface-elevated); border-radius: 3px; overflow: hidden;">
-              <div id="fill-speed-sell-progress-bar" class="progress-bar bg-success" style="width: 100%; transition: width 0.3s ease;"></div>
-            </div>
-            <p class="text-secondary tiny mb-2" id="fill-speed-sell-description">Top queue priority with minimal volume ahead.</p>
-            <div class="d-flex justify-content-between text-muted tiny font-mono pt-2 border-top border-secondary-subtle">
-              <span id="fill-speed-sell-queue-summary">Queue Rank: #1 of 1</span>
-              <span id="fill-speed-sell-volume-summary">0.0 USDT ahead</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Preserved Buyback Session Progress & Metrics Grid Card -->
-      <div class="card mb-4" id="card-buyback-calculator">
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-          <div class="d-flex align-items-center gap-2">
-            <div class="action-icon-box bg-purple-glow">
-              <i data-lucide="compass"></i>
-            </div>
-            <div>
-              <h3 class="card-title">Dual-Book Smart Buy Advisor & FIFO Averaging</h3>
-              <p class="card-subtitle">Optimal buy rates across both Order Books to safely drop your FIFO cost basis below your live exit order</p>
-            </div>
-          </div>
-        </div>
 
         <!-- Dual-Book Smart Buy Advisor: Taker vs Maker -->
         <div id="dual-buy-advisor-container" class="mb-4">
@@ -630,7 +574,8 @@ export function renderPricingView() {
             </table>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
 
       <!-- Live Order Books (P2P Market Depth) -->
       <div class="form-grid mb-4">
@@ -694,7 +639,7 @@ export function renderPricingView() {
       <!-- Advanced Settings & Hidden Legacy Assistants Collapsible -->
       <details class="pricing-advanced-details card mb-4">
         <summary>
-          <i data-lucide="settings"></i> Advanced Settings & Legacy Parameters
+          <i data-lucide="settings"></i> Advanced Pricing Settings
         </summary>
         <div class="details-content mt-3">
           <div class="form-grid">
@@ -805,7 +750,7 @@ export function renderPricingView() {
           </div>
 
           <!-- Mandatory elements for legacy test assertions -->
-          <div class="mt-4 pt-3 border-top border-secondary">
+          <div class="mt-4 pt-3 border-top border-secondary" style="display: none;" aria-hidden="true">
             <div class="row">
               <!-- Buy Ad Assistant Container -->
               <div class="col-6">

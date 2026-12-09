@@ -1485,7 +1485,7 @@ export function calculateMargins() {
   if (elSellVolAhead) elSellVolAhead.textContent = `Ahead: ${sellQueue.volumeAhead.toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} USDT`;
   if (elSellImmCount) elSellImmCount.textContent = `${immediateSellCompetitors.length} Immediate Competitor${immediateSellCompetitors.length === 1 ? '' : 's'}`;
 
-  // Update Fill Speed Card (#card-fill-speed-analysis)
+  // Update compact fill speed estimates inside the Buy/Sell recommendations.
   const updateFillSpeedUI = (side, speed, queue) => {
     const elLabel = document.getElementById(`fill-speed-${side}-label`);
     const elMinutes = document.getElementById(`fill-speed-${side}-minutes`);
